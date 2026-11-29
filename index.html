@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nexus Lucro Inteligente</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="robo.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#0d1117"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus">
+<style>html,body{margin:0;height:100%;background:#0d1117;color:#e6edf3;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:96px;height:96px;border-radius:22px;margin-bottom:14px}h1{font-size:20px;margin:0 0 8px}p{color:#9aa7b4;margin:0 0 18px;max-width:320px;line-height:1.4}button{background:#238636;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px}
+.s{width:28px;height:28px;border:3px solid #30363d;border-top-color:#58a6ff;border-radius:50%;animation:r 1s linear infinite;margin-bottom:14px}@keyframes r{to{transform:rotate(360deg)}}</style>
+<body><img src="robo.png" alt=""><h1>Nexus Lucro Inteligente</h1><div class="s" id="sp"></div><p id="m">Conectando ao servidor…</p><button id="b" hidden onclick="ir()">Tentar de novo</button>
+<script>
+var REPO="mistergames2757-ui/Nexus-app-",RAMO="main",busy=false;
+function msg(t,erro){document.getElementById("m").textContent=t;document.getElementById("sp").style.display=erro?"none":"block";document.getElementById("b").hidden=!erro}
+async function ir(){if(busy)return;busy=true;msg("Conectando ao servidor…",false);
+ try{var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/url.json?ref="+RAMO+"&_="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"});if(!r.ok)throw 0;
+  var j=await r.json(),u=String(j.url||"").replace(/\/+$/,"");if(!u){msg("O servidor está desligado agora. Tentando de novo sozinho…",true);busy=false;return}
+  var ok=false;try{var c=new AbortController();var t=setTimeout(function(){c.abort()},8000);var p=await fetch(u+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(t);ok=(await p.text()).trim()==="nexus"}catch(e){}
+  if(!ok){msg("O servidor está reiniciando ou desligado. Tentando de novo sozinho…",true);busy=false;return}
+  location.replace(u+"/")}catch(e){msg("Sem conexão com a internet ou servidor indisponível. Tentando de novo sozinho…",true);busy=false}}
+ir();setInterval(function(){if(!document.hidden&&!document.getElementById("b").hidden)ir()},15000);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></html>
