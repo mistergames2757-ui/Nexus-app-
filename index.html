@@ -5,8 +5,8 @@
 img{width:88%;max-width:320px;display:block;margin:6px auto}h1{font-size:30px;line-height:1.1;margin:6px 0;font-weight:800}p{margin:0 0 16px;font-size:15px;line-height:1.4}
 button{background:linear-gradient(90deg,#1f2f78,#2dd4bf);color:#fff;border:0;border-radius:99px;padding:15px;font-size:16px;font-weight:700;width:100%;cursor:pointer}a.l{display:inline-block;margin-top:14px;color:#1f2f78;font-size:14px;text-decoration:underline}
 .s{width:30px;height:30px;border:3px solid #cfe9ee;border-top-color:#1f2f78;border-radius:50%;animation:r 1s linear infinite;margin:10px auto 14px}@keyframes r{to{transform:rotate(360deg)}}</style>
-<body><div class="box" id="ins" hidden><div class="brand"><i>&#10003;</i>Nexus</div><img src="robo_app.png?t=natal" alt=""><h1>O Nexus virou app.</h1><p id="it">Instale agora e acompanhe tudo de onde estiver.</p><button onclick="inst()">Instalar agora</button><br><a class="l" href="#" onclick="entrar();return false">Continuar no navegador</a></div>
-<div class="box" id="con"><div class="brand"><i>&#10003;</i>Nexus Lucro Inteligente</div><img src="robo_app.png?t=natal" alt=""><div class="s" id="sp"></div><p id="m">Conectando ao servidor…</p><button id="b" hidden onclick="ir()">Tentar de novo</button></div>
+<body><div class="box" id="ins" hidden><div class="brand"><i>&#10003;</i>Nexus</div><img src="robo_app.png?t=padrao" alt=""><h1>O Nexus virou app.</h1><p id="it">Instale agora e acompanhe tudo de onde estiver.</p><button onclick="inst()">Instalar agora</button><br><a class="l" href="#" onclick="entrar();return false">Continuar no navegador</a></div>
+<div class="box" id="con"><div class="brand"><i>&#10003;</i>Nexus Lucro Inteligente</div><img src="robo_app.png?t=padrao" alt=""><div class="s" id="sp"></div><p id="m">Conectando ao servidor…</p><button id="b" hidden onclick="ir()">Tentar de novo</button></div>
 <script>
 var REPO="mistergames2757-ui/Nexus-app-",RAMO="main",busy=false,EV=null;
 function sa(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
