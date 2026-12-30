@@ -5,8 +5,8 @@
 img{width:88%;max-width:320px;display:block;margin:6px auto}h1{font-size:30px;line-height:1.1;margin:6px 0;font-weight:800}p{margin:0 0 16px;font-size:15px;line-height:1.4}
 button{background:linear-gradient(90deg,#1f2f78,#2dd4bf);color:#fff;border:0;border-radius:99px;padding:15px;font-size:16px;font-weight:700;width:100%;cursor:pointer}a.l{display:inline-block;margin-top:14px;color:#1f2f78;font-size:14px;text-decoration:underline}
 .s{width:30px;height:30px;border:3px solid #cfe9ee;border-top-color:#1f2f78;border-radius:50%;animation:r 1s linear infinite;margin:10px auto 14px}@keyframes r{to{transform:rotate(360deg)}}</style>
-<body><div class="box" id="ins" hidden><div class="brand"><i>&#10003;</i>Nexus</div><img src="robo_app.png?t=ano_novo4" alt=""><h1>O Nexus virou app.</h1><p id="it">Instale agora e acompanhe tudo de onde estiver.</p><button onclick="inst()">Instalar agora</button><br><a class="l" href="#" onclick="entrar();return false">Continuar no navegador</a></div>
-<div class="box" id="con"><div class="brand"><i>&#10003;</i>Nexus Lucro Inteligente</div><img src="robo_app.png?t=ano_novo4" alt=""><div class="s" id="sp"></div><p id="m">Conectando ao servidor…</p><button id="b" hidden onclick="ir()">Tentar de novo</button></div>
+<body><div class="box" id="ins" hidden><div class="brand"><i>&#10003;</i>Nexus</div><img src="robo_app.png?t=padrao" alt=""><h1>O Nexus virou app.</h1><p id="it">Instale agora e acompanhe tudo de onde estiver.</p><button onclick="inst()">Instalar agora</button><br><a class="l" href="#" onclick="entrar();return false">Continuar no navegador</a></div>
+<div class="box" id="con"><div class="brand"><i>&#10003;</i>Nexus Lucro Inteligente</div><img src="robo_app.png?t=padrao" alt=""><div class="s" id="sp"></div><p id="m">Conectando ao servidor…</p><button id="b" hidden onclick="ir()">Tentar de novo</button></div>
 <script>
 var REPO="mistergames2757-ui/Nexus-app-",RAMO="main",busy=false,EV=null;
 function sa(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
@@ -20,8 +20,11 @@ function lt(){try{return localStorage.getItem(LT)||""}catch(e){return""}}
 function ac(){try{return localStorage.getItem(AC)||""}catch(e){return""}}
 function entrar(){$("ins").hidden=true;$("con").hidden=false;ir()}
 async function ir(){if(busy)return;busy=true;msg("Conectando ao servidor…",false);
- try{var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/url.json?ref="+RAMO+"&_="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"});if(!r.ok)throw 0;
-  var j=await r.json(),u=String(j.url||"").replace(/\/+$/,"");if(!u){msg("O servidor está desligado agora. Tentando de novo sozinho…",true);busy=false;return}
+ try{/* v4.7.232: o endereço vem da PRÓPRIA página (GitHub Pages) ou do raw — sem o limite de 60 consultas/hora da API do GitHub, que estourou em 29/12 */
+  var j=null,fontes=["url.json?_="+Date.now(),"https://raw.githubusercontent.com/"+REPO+"/"+RAMO+"/url.json?_="+Date.now(),"https://api.github.com/repos/"+REPO+"/contents/url.json?ref="+RAMO+"&_="+Date.now()];
+  for(var fi=0;fi<fontes.length&&!j;fi++){try{var r=await fetch(fontes[fi],{headers:fi==2?{"Accept":"application/vnd.github.raw+json"}:{},cache:"no-store"});if(r.ok){var jj=await r.json();if(jj&&jj.url)j=jj}}catch(e){}}
+  if(!j)throw 0;
+  var u=String(j.url||"").replace(/\/+$/,"");if(!u){msg("O servidor está desligado agora. Tentando de novo sozinho…",true);busy=false;return}
   async function pg(x){try{var c=new AbortController();var t=setTimeout(function(){c.abort()},8000);var p=await fetch(x+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(t);return (await p.text()).trim()==="nexus"}catch(e){return false}}
   var ok=await pg(u);if(!ok&&j.reserva){var r2=String(j.reserva).replace(/\/+$/,"");if(await pg(r2)){u=r2;ok=true}}/* v4.7.230: túnel reserva */
   if(!ok){msg("O servidor está reiniciando ou desligado. Tentando de novo sozinho…",true);busy=false;return}
@@ -30,6 +33,6 @@ async function ir(){if(busy)return;busy=true;msg("Conectando ao servidor…",fal
   if(!a){msg("Este aparelho ainda não tem o link de acesso do Nexus. Peça o link ao administrador e abra ele uma vez neste aparelho.",true);busy=false;return}
   var q=[];if(sa())q.push("i=1");q.push("ac="+encodeURIComponent(a));q.push("d="+dv());location.replace(u+"/app?"+q.join("&")+(k?"#lt="+encodeURIComponent(k):""))}catch(e){msg("Sem conexão com a internet ou servidor indisponível. Tentando de novo sozinho…",true);busy=false}}
 if(sa()||/[?&]ir=1/.test(location.search)){$("con").hidden=false;ir()}else{$("con").hidden=true;$("ins").hidden=false;if(ios())$("it").textContent='No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".'}
-setInterval(function(){if(!document.hidden&&!$("con").hidden&&!$("b").hidden)ir()},15000);
+setInterval(function(){if(!document.hidden&&!$("con").hidden&&!$("b").hidden)ir()},30000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></html>
